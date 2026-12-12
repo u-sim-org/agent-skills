@@ -1,5 +1,241 @@
 [
   {
+    "path": "format",
+    "title": "format",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "formatVersion",
+    "title": "formatVersion",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "scenarioId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "executionProfile",
+    "title": "executionProfile",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "executionProfile.id",
+    "title": "id",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "executionProfile.version",
+    "title": "version",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "executionProfile.requiredCapabilities",
+    "title": "requiredCapabilities",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "executionProfile.requiredCapabilities.*",
+    "title": "*",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "executionProfile.optionalCapabilities",
+    "title": "optionalCapabilities",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "executionProfile.optionalCapabilities.*",
+    "title": "*",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "extensions",
+    "title": "extensions",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "vocabularies",
+    "title": "vocabularies",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "vocabularies.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "vocabularies.*.id",
+    "title": "id",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "vocabularies.*.version",
+    "title": "version",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "vocabularies.*.kind",
+    "title": "kind",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "vocabularies.*.sha256",
+    "title": "sha256",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "vocabularies.*.assetId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "dependencies",
+    "title": "dependencies",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "dependencies.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "dependencies.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "dependencies.*.scenarioId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "dependencies.*.revision",
+    "title": "revision",
+    "type": "integer",
+    "required": true,
+    "minimum": 1
+  },
+  {
+    "path": "dependencies.*.sha256",
+    "title": "sha256",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "composition",
+    "title": "composition",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "composition.overrides",
+    "title": "overrides",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "composition.overrides.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "composition.overrides.*.targetId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "composition.overrides.*.path",
+    "title": "path",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "composition.overrides.*.value",
+    "title": "value",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "outputs",
+    "title": "outputs",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "outputs.views",
+    "title": "views",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "outputs.views.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "outputs.views.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "outputs.views.*.audience",
+    "title": "Audience",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "outputs.views.*.kind",
+    "title": "kind",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "outputs.views.*.includeIds",
+    "title": "includeIds",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "outputs.views.*.includeIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
     "path": "metadata",
     "title": "metadata",
     "type": "object",
@@ -13,7 +249,7 @@
     "maxLength": 160
   },
   {
-    "path": "metadata.description",
+    "path": "metadata.summary",
     "title": "Description",
     "type": "string",
     "required": true,
@@ -21,11 +257,163 @@
     "maxLength": 8000
   },
   {
-    "path": "metadata.author",
+    "path": "metadata.contributors",
     "title": "Author",
+    "type": "array",
+    "required": true,
+    "editor": "credits"
+  },
+  {
+    "path": "metadata.contributors.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "metadata.contributors.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "metadata.contributors.*.name",
+    "title": "Name",
     "type": "string",
     "required": true,
     "maxLength": 160
+  },
+  {
+    "path": "metadata.contributors.*.roles",
+    "title": "Contribution roles",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "metadata.contributors.*.roles.*",
+    "title": "Role",
+    "type": "string",
+    "required": false,
+    "maxLength": 160
+  },
+  {
+    "path": "metadata.contributors.*.affiliation",
+    "title": "Affiliation",
+    "type": "string",
+    "required": false,
+    "maxLength": 240
+  },
+  {
+    "path": "metadata.revision",
+    "title": "Content revision",
+    "type": "integer",
+    "required": true,
+    "minimum": 1
+  },
+  {
+    "path": "metadata.license",
+    "title": "License",
+    "type": "object",
+    "required": true
+  },
+  {
+    "path": "metadata.license.identifier",
+    "title": "License",
+    "type": "string",
+    "required": true,
+    "maxLength": 240
+  },
+  {
+    "path": "metadata.license.textAssetId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "metadata.review",
+    "title": "Review",
+    "type": "object",
+    "required": true
+  },
+  {
+    "path": "metadata.review.status",
+    "title": "Status",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "metadata.review.reviewedAt",
+    "title": "Reviewed at",
+    "type": "string",
+    "required": false,
+    "maxLength": 80
+  },
+  {
+    "path": "metadata.review.reviewerIds",
+    "title": "Reviewers",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "metadata.review.reviewerIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "metadata.review.sourceIds",
+    "title": "Review sources",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "metadata.review.sourceIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "metadata.sources",
+    "title": "Sources",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "metadata.sources.*",
+    "title": "Source",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "metadata.sources.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "metadata.sources.*.citation",
+    "title": "Citation",
+    "type": "string",
+    "required": true,
+    "editor": "textarea",
+    "maxLength": 8000
+  },
+  {
+    "path": "metadata.sources.*.url",
+    "title": "Source URL",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "metadata.sources.*.accessedAt",
+    "title": "Accessed at",
+    "type": "string",
+    "required": false,
+    "maxLength": 80
   },
   {
     "path": "metadata.diagnosis",
@@ -61,83 +449,187 @@
     "unit": "min"
   },
   {
-    "path": "patients",
-    "title": "patients",
-    "type": "object",
-    "required": true
-  },
-  {
-    "path": "patients.name",
-    "title": "Patient name",
+    "path": "metadata.learnerTitle",
+    "title": "Learner title",
     "type": "string",
-    "required": true,
+    "required": false,
     "maxLength": 160
   },
   {
-    "path": "patients.context",
-    "title": "Patient context",
+    "path": "metadata.learnerDescription",
+    "title": "Learner description",
     "type": "string",
-    "required": true,
+    "required": false,
     "editor": "textarea",
-    "maxLength": 8000
+    "maxLength": 2000
   },
   {
-    "path": "patients.photo",
-    "title": "Patient photo",
+    "path": "metadata.coverPhoto",
+    "title": "Cover photo",
     "type": "object",
     "required": false,
-    "editor": "patient-photo"
+    "editor": "cover-photo"
   },
   {
-    "path": "patients.photo.dataUrl",
-    "title": "Photo",
+    "path": "metadata.coverPhoto.dataUrl",
+    "title": "Cover photo",
     "type": "string",
     "required": true,
     "maxLength": 12582912
   },
   {
-    "path": "patients.photo.description",
+    "path": "metadata.coverPhoto.description",
     "title": "Photo description",
     "type": "string",
     "required": true,
     "maxLength": 1000
   },
   {
-    "path": "patients.demographics",
+    "path": "patients",
+    "title": "Patients",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "patients.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "patients.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "patients.*.name",
+    "title": "Patient name",
+    "type": "string",
+    "required": true,
+    "maxLength": 160
+  },
+  {
+    "path": "patients.*.preferredName",
+    "title": "Preferred name",
+    "type": "string",
+    "required": false,
+    "maxLength": 160
+  },
+  {
+    "path": "patients.*.baselineFunction",
+    "title": "Baseline function",
+    "type": "string",
+    "required": false,
+    "editor": "textarea",
+    "maxLength": 2000
+  },
+  {
+    "path": "patients.*.communication",
+    "title": "Communication",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "patients.*.communication.preferredLanguage",
+    "title": "Preferred language",
+    "type": "string",
+    "required": false,
+    "maxLength": 160
+  },
+  {
+    "path": "patients.*.communication.interpreterNeeds",
+    "title": "Interpreter needs",
+    "type": "string",
+    "required": false,
+    "editor": "textarea",
+    "maxLength": 1000
+  },
+  {
+    "path": "patients.*.communication.method",
+    "title": "Communication method",
+    "type": "string",
+    "required": false,
+    "maxLength": 500
+  },
+  {
+    "path": "patients.*.communication.supports",
+    "title": "Communication supports",
+    "type": "string",
+    "required": false,
+    "editor": "textarea",
+    "maxLength": 2000
+  },
+  {
+    "path": "patients.*.demographics",
     "title": "Demographics",
     "type": "object",
     "required": false,
     "editor": "demographics"
   },
   {
-    "path": "patients.demographics.age",
-    "title": "Age · years",
-    "type": "number",
+    "path": "patients.*.demographics.age",
+    "title": "Age",
+    "type": "object",
     "required": false,
-    "minimum": 0,
-    "maximum": 150,
-    "unit": "years"
+    "editor": "age"
   },
   {
-    "path": "patients.demographics.weightKg",
-    "title": "Weight · kg",
+    "path": "patients.*.demographics.age.value",
+    "title": "Value",
     "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "kg"
+    "required": true,
+    "minimum": 0
   },
   {
-    "path": "patients.demographics.heightCm",
-    "title": "Height · cm",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 400,
-    "unit": "cm"
+    "path": "patients.*.demographics.age.unit",
+    "title": "Unit",
+    "type": "union",
+    "required": true
   },
   {
-    "path": "patients.demographics.gender",
+    "path": "patients.*.demographics.weight",
+    "title": "Weight",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "patients.*.demographics.weight.value",
+    "title": "Value",
+    "type": "number",
+    "required": true,
+    "minimum": 0,
+    "maximum": 1000
+  },
+  {
+    "path": "patients.*.demographics.weight.unit",
+    "title": "Unit",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "patients.*.demographics.height",
+    "title": "Height",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "patients.*.demographics.height.value",
+    "title": "Value",
+    "type": "number",
+    "required": true,
+    "minimum": 0,
+    "maximum": 400
+  },
+  {
+    "path": "patients.*.demographics.height.unit",
+    "title": "Unit",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "patients.*.demographics.gender",
     "title": "Gender",
     "type": "string",
     "required": false,
@@ -145,297 +637,593 @@
     "maxLength": 160
   },
   {
-    "path": "patients.demographics.heightUnit",
+    "path": "patients.*.demographics.pronouns",
+    "title": "Pronouns",
+    "type": "string",
+    "required": false,
+    "maxLength": 160
+  },
+  {
+    "path": "patients.*.demographics.sexualOrientation",
+    "title": "Sexual orientation",
+    "type": "string",
+    "required": false,
+    "maxLength": 160
+  },
+  {
+    "path": "patients.*.demographics.sexAssignedAtBirth",
+    "title": "Sex assigned at birth",
+    "type": "string",
+    "required": false,
+    "maxLength": 160
+  },
+  {
+    "path": "patients.*.demographics.heightUnit",
     "title": "Height display unit",
     "type": "string",
     "required": false
   },
   {
-    "path": "patients.demographics.weightUnit",
+    "path": "patients.*.demographics.weightUnit",
     "title": "Weight display unit",
     "type": "string",
     "required": false
   },
   {
-    "path": "patients.history",
+    "path": "patients.*.history",
     "title": "History",
-    "type": "object",
-    "required": false
-  },
-  {
-    "path": "patients.history.chiefComplaint",
-    "title": "Chief complaint",
-    "type": "string",
-    "required": false,
-    "maxLength": 8000
-  },
-  {
-    "path": "patients.history.presentIllness",
-    "title": "History of present illness",
-    "type": "string",
-    "required": false,
-    "editor": "textarea",
-    "maxLength": 8000
-  },
-  {
-    "path": "patients.history.medical",
-    "title": "Medical history / comorbidities",
     "type": "array",
     "required": false,
-    "maxItems": 64
+    "editor": "history"
   },
   {
-    "path": "patients.history.medical.*",
-    "title": "Item",
-    "type": "string",
-    "required": false,
-    "maxLength": 1000
-  },
-  {
-    "path": "patients.history.surgical",
-    "title": "Surgical history",
-    "type": "array",
-    "required": false,
-    "maxItems": 64
-  },
-  {
-    "path": "patients.history.surgical.*",
-    "title": "Item",
-    "type": "string",
-    "required": false,
-    "maxLength": 1000
-  },
-  {
-    "path": "patients.history.medications",
-    "title": "Home medications",
-    "type": "array",
-    "required": false,
-    "maxItems": 64
-  },
-  {
-    "path": "patients.history.medications.*",
-    "title": "Item",
-    "type": "string",
-    "required": false,
-    "maxLength": 1000
-  },
-  {
-    "path": "patients.history.allergies",
-    "title": "Allergies",
-    "type": "array",
-    "required": false,
-    "editor": "allergies",
-    "maxItems": 64
-  },
-  {
-    "path": "patients.history.allergies.*",
+    "path": "patients.*.history.*",
     "title": "*",
     "type": "union",
     "required": false
   },
   {
-    "path": "patients.history.allergies.*.substance",
-    "title": "Substance",
+    "path": "patients.*.history.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "patients.*.history.*.content",
+    "title": "Content",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "patients.*.history.*.disclosure",
+    "title": "Disclosure",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "patients.*.history.*.disclosure.audience",
+    "title": "Audience",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "patients.*.history.*.disclosure.audience.*",
+    "title": "Audience",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "patients.*.history.*.disclosure.mode",
+    "title": "Mode",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "patients.*.history.*.disclosure.resourceId",
+    "title": "Identifier",
     "type": "string",
     "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "patients.*.history.*.disclosure.actionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "patients.*.history.*.disclosure.conditionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "patients.*.history.*.occurredAtSeconds",
+    "title": "Occurred at seconds",
+    "type": "number",
+    "required": false
+  },
+  {
+    "path": "patients.*.history.*.category",
+    "title": "Category",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "patients.*.history.*.allergy",
+    "title": "Allergy",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "patients.*.history.*.allergy.substance",
+    "title": "Substance",
+    "type": "string",
+    "required": true,
     "maxLength": 1000
   },
   {
-    "path": "patients.history.allergies.*.reaction",
+    "path": "patients.*.history.*.allergy.reaction",
     "title": "Reaction",
     "type": "string",
     "required": false,
     "maxLength": 1000
   },
   {
-    "path": "patients.history.allergies.*.severity",
+    "path": "patients.*.history.*.allergy.severity",
     "title": "Severity",
-    "type": "string",
+    "type": "union",
     "required": false
   },
   {
-    "path": "patients.history.family",
-    "title": "Family history",
+    "path": "patients.*.reviewOfSystems",
+    "title": "Structured system references",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "patients.*.reviewOfSystems.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "patients.*.reviewOfSystems.*.system",
+    "title": "System",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "patients.*.reviewOfSystems.*.findingIds",
+    "title": "Finding ids",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "patients.*.reviewOfSystems.*.findingIds.*",
+    "title": "Identifier",
     "type": "string",
     "required": false,
-    "editor": "textarea",
-    "maxLength": 8000
+    "maxLength": 128
   },
   {
-    "path": "patients.history.social",
-    "title": "Social history",
+    "path": "patients.*.variables",
+    "title": "Physiologic variables",
+    "type": "array",
+    "required": false,
+    "editor": "variables"
+  },
+  {
+    "path": "patients.*.variables.*",
+    "title": "Physiologic variable",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "patients.*.variables.*.id",
+    "title": "Identifier",
     "type": "string",
-    "required": false,
-    "editor": "textarea",
-    "maxLength": 8000
+    "required": true,
+    "maxLength": 128
   },
   {
-    "path": "patients.history.ros",
-    "title": "Review of systems",
-    "type": "object",
-    "required": false,
-    "editor": "ros"
+    "path": "patients.*.variables.*.concept",
+    "title": "Concept",
+    "type": "string",
+    "required": true
   },
   {
-    "path": "patients.examination",
-    "title": "Examination",
-    "type": "object",
-    "required": false,
-    "editor": "examination"
+    "path": "patients.*.variables.*.value",
+    "title": "Initial value",
+    "type": "number",
+    "required": false
   },
   {
-    "path": "patients.monitor",
+    "path": "patients.*.variables.*.unit",
+    "title": "Unit",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "patients.*.monitor",
     "title": "Monitor",
     "type": "object",
     "required": false,
     "editor": "monitor"
   },
   {
-    "path": "patients.monitor.rhythm",
+    "path": "patients.*.monitor.rhythm",
     "title": "Monitor rhythm",
     "type": "string",
     "required": false
   },
   {
-    "path": "patients.monitor.pulsePresent",
+    "path": "patients.*.monitor.pulsePresent",
     "title": "Pulse present",
     "type": "boolean",
     "required": false
   },
   {
-    "path": "patients.monitor.connections",
+    "path": "patients.*.monitor.connections",
     "title": "Monitor connections",
     "type": "object",
     "required": false
   },
   {
-    "path": "patients.monitor.connections.ecg",
+    "path": "patients.*.monitor.connections.ecg",
     "title": "ECG",
     "type": "boolean",
     "required": false
   },
   {
-    "path": "patients.monitor.connections.bloodPressure",
+    "path": "patients.*.monitor.connections.bloodPressure",
     "title": "Blood pressure cuff",
     "type": "boolean",
     "required": false
   },
   {
-    "path": "patients.monitor.connections.spo2",
+    "path": "patients.*.monitor.connections.spo2",
     "title": "Pulse oximetry",
     "type": "boolean",
     "required": false
   },
   {
-    "path": "patients.monitor.connections.respiration",
+    "path": "patients.*.monitor.connections.respiration",
     "title": "Respiratory monitoring",
     "type": "boolean",
     "required": false
   },
   {
-    "path": "patients.monitor.connections.temperature",
+    "path": "patients.*.monitor.connections.temperature",
     "title": "Temperature probe",
     "type": "boolean",
     "required": false
   },
   {
-    "path": "patients.monitor.connections.capnography",
+    "path": "patients.*.monitor.connections.capnography",
     "title": "Capnography",
     "type": "boolean",
     "required": false
   },
   {
-    "path": "patients.monitor.connections.arterialPressure",
+    "path": "patients.*.monitor.connections.arterialPressure",
     "title": "Arterial pressure",
     "type": "boolean",
     "required": false
   },
   {
-    "path": "patients.vitals",
-    "title": "Vital signs",
+    "path": "patients.*.airway",
+    "title": "Airway support",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "patients.*.airway.status",
+    "title": "Status",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "patients.*.airway.deviceId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "patients.*.context",
+    "title": "Patient context",
+    "type": "string",
+    "required": true,
+    "editor": "textarea",
+    "maxLength": 8000
+  },
+  {
+    "path": "patients.*.photo",
+    "title": "Patient photo",
+    "type": "object",
+    "required": false,
+    "editor": "patient-photo"
+  },
+  {
+    "path": "patients.*.photo.dataUrl",
+    "title": "Photo",
+    "type": "string",
+    "required": true,
+    "maxLength": 12582912
+  },
+  {
+    "path": "patients.*.photo.description",
+    "title": "Photo description",
+    "type": "string",
+    "required": true,
+    "maxLength": 1000
+  },
+  {
+    "path": "assets",
+    "title": "assets",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "assets.*",
+    "title": "*",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "assets.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "assets.*.mediaType",
+    "title": "mediaType",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "assets.*.description",
+    "title": "description",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "assets.*.license",
+    "title": "license",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "assets.*.attribution",
+    "title": "attribution",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "assets.*.label",
+    "title": "label",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "assets.*.transcriptAssetId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "assets.*.path",
+    "title": "path",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "assets.*.sha256",
+    "title": "sha256",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "assets.*.dataUrl",
+    "title": "dataUrl",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "assets.*.uri",
+    "title": "uri",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "findings",
+    "title": "Findings",
+    "type": "array",
+    "required": false,
+    "editor": "findings"
+  },
+  {
+    "path": "findings.*",
+    "title": "*",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "findings.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "findings.*.patientId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "findings.*.code",
+    "title": "code",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "findings.*.kind",
+    "title": "kind",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "findings.*.collectedAtSeconds",
+    "title": "collectedAtSeconds",
+    "type": "number",
+    "required": false
+  },
+  {
+    "path": "findings.*.availableAtSeconds",
+    "title": "availableAtSeconds",
+    "type": "number",
+    "required": false,
+    "minimum": 0
+  },
+  {
+    "path": "findings.*.method",
+    "title": "method",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "findings.*.disclosure",
+    "title": "Disclosure",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "findings.*.disclosure.audience",
+    "title": "Audience",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "findings.*.disclosure.audience.*",
+    "title": "Audience",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "findings.*.disclosure.mode",
+    "title": "Mode",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "findings.*.disclosure.resourceId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "findings.*.disclosure.actionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "findings.*.disclosure.conditionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "findings.*.reportedByActorId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "findings.*.reliabilityNote",
+    "title": "reliabilityNote",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "findings.*.variableId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "findings.*.referenceInterval",
+    "title": "referenceInterval",
     "type": "object",
     "required": false
   },
   {
-    "path": "patients.vitals.hr",
-    "title": "Heart rate · bpm",
+    "path": "findings.*.referenceInterval.low",
+    "title": "low",
     "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "beats/min"
+    "required": false
   },
   {
-    "path": "patients.vitals.sbp",
-    "title": "Systolic BP · mmHg",
+    "path": "findings.*.referenceInterval.high",
+    "title": "high",
     "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
+    "required": false
   },
   {
-    "path": "patients.vitals.dbp",
-    "title": "Diastolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
+    "path": "findings.*.referenceInterval.text",
+    "title": "text",
+    "type": "string",
+    "required": false
   },
   {
-    "path": "patients.vitals.rr",
-    "title": "Respiratory rate · /min",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "breaths/min"
+    "path": "findings.*.referenceInterval.unit",
+    "title": "unit",
+    "type": "string",
+    "required": false
   },
   {
-    "path": "patients.vitals.spo2",
-    "title": "Oxygen saturation · %",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 100,
-    "unit": "%"
+    "path": "findings.*.referenceInterval.context",
+    "title": "context",
+    "type": "string",
+    "required": true
   },
   {
-    "path": "patients.vitals.temperature",
-    "title": "Temperature · °C",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "Cel"
+    "path": "findings.*.flag",
+    "title": "flag",
+    "type": "union",
+    "required": false
   },
   {
-    "path": "patients.vitals.etco2",
-    "title": "End-tidal CO₂ · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
+    "path": "findings.*.status",
+    "title": "status",
+    "type": "string",
+    "required": true
   },
   {
-    "path": "patients.vitals.artSbp",
-    "title": "Arterial systolic BP · mmHg",
+    "path": "findings.*.value",
+    "title": "value",
     "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
+    "required": false
   },
   {
-    "path": "patients.vitals.artDbp",
-    "title": "Arterial diastolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
+    "path": "findings.*.unit",
+    "title": "unit",
+    "type": "string",
+    "required": false
   },
   {
     "path": "environment",
@@ -452,32 +1240,109 @@
     "maxLength": 2000
   },
   {
+    "path": "environment.teamRoles",
+    "title": "Team roles",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "environment.teamRoles.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "environment.teamRoles.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "environment.teamRoles.*.name",
+    "title": "Name",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "environment.teamRoles.*.minCount",
+    "title": "Min count",
+    "type": "integer",
+    "required": true,
+    "minimum": 0
+  },
+  {
+    "path": "environment.teamRoles.*.maxCount",
+    "title": "Max count",
+    "type": "integer",
+    "required": true,
+    "minimum": 0
+  },
+  {
+    "path": "environment.teamRoles.*.brief",
+    "title": "Brief",
+    "type": "string",
+    "required": true,
+    "editor": "textarea"
+  },
+  {
     "path": "environment.requirements",
     "title": "Preparation requirements",
     "type": "array",
     "required": true,
+    "editor": "requirements",
     "maxItems": 32
   },
   {
     "path": "environment.requirements.*",
+    "title": "Preparation requirement",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "environment.requirements.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "environment.requirements.*.description",
     "title": "Requirement",
     "type": "string",
-    "required": false,
+    "required": true,
     "maxLength": 240
   },
   {
-    "path": "environment.equipment",
-    "title": "Equipment",
+    "path": "environment.requirements.*.resourceIds",
+    "title": "Resources",
     "type": "array",
-    "required": false,
-    "maxItems": 64
+    "required": false
   },
   {
-    "path": "environment.equipment.*",
-    "title": "Item",
+    "path": "environment.requirements.*.resourceIds.*",
+    "title": "Identifier",
     "type": "string",
     "required": false,
-    "maxLength": 1000
+    "maxLength": 128
+  },
+  {
+    "path": "environment.requirements.*.substitutions",
+    "title": "Substitutions",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "environment.requirements.*.substitutions.*",
+    "title": "*",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "environment.requirements.*.required",
+    "title": "Required",
+    "type": "boolean",
+    "required": false
   },
   {
     "path": "environment.actors",
@@ -514,6 +1379,78 @@
     "maxLength": 1000
   },
   {
+    "path": "environment.actors.*.opening",
+    "title": "Opening line",
+    "type": "string",
+    "required": false,
+    "editor": "textarea"
+  },
+  {
+    "path": "environment.actors.*.knowledge",
+    "title": "Known information",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "environment.actors.*.knowledge.*",
+    "title": "*",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "environment.actors.*.affect",
+    "title": "Affect",
+    "type": "string",
+    "required": false,
+    "editor": "textarea"
+  },
+  {
+    "path": "environment.actors.*.cues",
+    "title": "Authored cues",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "environment.actors.*.cues.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "environment.actors.*.cues.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "environment.actors.*.cues.*.conditionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "environment.actors.*.cues.*.line",
+    "title": "Line",
+    "type": "string",
+    "required": true,
+    "editor": "textarea"
+  },
+  {
+    "path": "environment.actors.*.cues.*.delivery",
+    "title": "Delivery",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "environment.actors.*.cues.*.maxUses",
+    "title": "Max uses",
+    "type": "integer",
+    "required": true,
+    "minimum": 1
+  },
+  {
     "path": "environment.actors.*.brief",
     "title": "Actor brief",
     "type": "string",
@@ -529,12 +1466,23 @@
   },
   {
     "path": "environment.actors.*.demographics.age",
-    "title": "Age · years",
-    "type": "number",
+    "title": "Age",
+    "type": "object",
     "required": false,
-    "minimum": 0,
-    "maximum": 150,
-    "unit": "years"
+    "editor": "age"
+  },
+  {
+    "path": "environment.actors.*.demographics.age.value",
+    "title": "Value",
+    "type": "number",
+    "required": true,
+    "minimum": 0
+  },
+  {
+    "path": "environment.actors.*.demographics.age.unit",
+    "title": "Unit",
+    "type": "union",
+    "required": true
   },
   {
     "path": "environment.actors.*.demographics.gender",
@@ -543,6 +1491,32 @@
     "required": false,
     "editor": "gender",
     "maxLength": 160
+  },
+  {
+    "path": "environment.resetSteps",
+    "title": "Reset steps",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "environment.resetSteps.*",
+    "title": "*",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "environment.equipment",
+    "title": "Equipment",
+    "type": "array",
+    "required": false,
+    "maxItems": 64
+  },
+  {
+    "path": "environment.equipment.*",
+    "title": "Item",
+    "type": "string",
+    "required": false,
+    "maxLength": 1000
   },
   {
     "path": "environment.patientScene",
@@ -567,7 +1541,7 @@
   },
   {
     "path": "environment.patientScene.markers",
-    "title": "markers",
+    "title": "Markers",
     "type": "array",
     "required": true,
     "maxItems": 128
@@ -587,14 +1561,14 @@
   },
   {
     "path": "environment.patientScene.markers.*.position",
-    "title": "position",
+    "title": "Position",
     "type": "string",
     "required": true,
     "maxLength": 160
   },
   {
     "path": "environment.patientScene.markers.*.normal",
-    "title": "normal",
+    "title": "Normal",
     "type": "string",
     "required": true,
     "maxLength": 160
@@ -604,6 +1578,60 @@
     "title": "education",
     "type": "object",
     "required": true
+  },
+  {
+    "path": "education.rationale",
+    "title": "Educational rationale",
+    "type": "string",
+    "required": false,
+    "editor": "markdown",
+    "maxLength": 8000
+  },
+  {
+    "path": "education.preparation",
+    "title": "Preparation",
+    "type": "array",
+    "required": false,
+    "editor": "preparation"
+  },
+  {
+    "path": "education.preparation.*",
+    "title": "Preparation activity",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "education.preparation.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "education.preparation.*.audience",
+    "title": "Audience",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "education.preparation.*.instructions",
+    "title": "Preparation instructions",
+    "type": "string",
+    "required": true,
+    "editor": "markdown"
+  },
+  {
+    "path": "education.preparation.*.assetIds",
+    "title": "Supporting materials",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "education.preparation.*.assetIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
   },
   {
     "path": "education.objectives",
@@ -616,105 +1644,177 @@
   {
     "path": "education.objectives.*",
     "title": "*",
-    "type": "union",
+    "type": "object",
     "required": false
   },
   {
     "path": "education.objectives.*.id",
     "title": "Identifier",
     "type": "string",
-    "required": false,
+    "required": true,
     "maxLength": 128
   },
   {
     "path": "education.objectives.*.statement",
     "title": "Learning objective",
     "type": "string",
-    "required": false,
+    "required": true,
     "maxLength": 1000
   },
   {
+    "path": "education.objectives.*.evidenceActionIds",
+    "title": "Evidence actions",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "education.objectives.*.evidenceActionIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
     "path": "education.objectives.*.acgmeCompetencies",
-    "title": "ACGME core competencies",
+    "title": "Acgme competencies",
     "type": "array",
     "required": false,
     "maxItems": 6
   },
   {
     "path": "education.objectives.*.acgmeCompetencies.*",
-    "title": "ACGME core competency",
-    "type": "string",
+    "title": "*",
+    "type": "union",
     "required": false
   },
   {
-    "path": "education.debrief",
-    "title": "Debrief prompts",
-    "type": "string",
-    "required": true,
-    "editor": "markdown",
-    "maxLength": 12000
+    "path": "education.objectives.*.domain",
+    "title": "Domain",
+    "type": "union",
+    "required": false
   },
   {
-    "path": "education.audience",
-    "title": "Intended audience",
-    "type": "string",
-    "required": false,
-    "maxLength": 8000
+    "path": "education.objectives.*.performance",
+    "title": "Performance",
+    "type": "object",
+    "required": false
   },
   {
-    "path": "education.prerequisites",
-    "title": "Prerequisites",
+    "path": "education.objectives.*.performance.context",
+    "title": "Context",
     "type": "string",
-    "required": false,
-    "editor": "markdown",
-    "maxLength": 8000
+    "required": true
   },
   {
-    "path": "education.prerequisiteDocuments",
-    "title": "Prerequisite documents",
+    "path": "education.objectives.*.performance.expectedBehavior",
+    "title": "Expected behavior",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "education.objectives.*.performance.successCriteria",
+    "title": "Success criteria",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "education.objectives.*.performance.scope",
+    "title": "Scope",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "education.objectives.*.curriculumMappings",
+    "title": "Curriculum mappings",
     "type": "array",
-    "required": false,
-    "editor": "prerequisite-documents",
-    "maxItems": 8
+    "required": false
   },
   {
-    "path": "education.prerequisiteDocuments.*",
+    "path": "education.objectives.*.curriculumMappings.*",
     "title": "*",
     "type": "object",
     "required": false
   },
   {
-    "path": "education.prerequisiteDocuments.*.id",
+    "path": "education.objectives.*.curriculumMappings.*.framework",
+    "title": "Framework",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "education.objectives.*.curriculumMappings.*.version",
+    "title": "Version",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "education.objectives.*.curriculumMappings.*.code",
+    "title": "Code",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "education.objectives.*.curriculumMappings.*.label",
+    "title": "Label",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "education.objectives.*.learnerBrief",
+    "title": "Learner brief",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "education.debriefPrompts",
+    "title": "Debrief prompt",
+    "type": "array",
+    "required": true,
+    "editor": "debrief"
+  },
+  {
+    "path": "education.debriefPrompts.*",
+    "title": "Debrief prompt",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "education.debriefPrompts.*.id",
     "title": "Identifier",
     "type": "string",
     "required": true,
     "maxLength": 128
   },
   {
-    "path": "education.prerequisiteDocuments.*.name",
-    "title": "Document name",
-    "type": "string",
-    "required": true,
-    "maxLength": 255
+    "path": "education.debriefPrompts.*.objectiveIds",
+    "title": "Learning objectives",
+    "type": "array",
+    "required": false
   },
   {
-    "path": "education.prerequisiteDocuments.*.dataUrl",
-    "title": "Document",
-    "type": "string",
-    "required": true,
-    "maxLength": 6990668
-  },
-  {
-    "path": "education.rationale",
-    "title": "Educational rationale",
+    "path": "education.debriefPrompts.*.objectiveIds.*",
+    "title": "Identifier",
     "type": "string",
     "required": false,
-    "editor": "textarea",
-    "maxLength": 8000
+    "maxLength": 128
+  },
+  {
+    "path": "education.debriefPrompts.*.question",
+    "title": "Debrief prompt",
+    "type": "string",
+    "required": true,
+    "maxLength": 12000
+  },
+  {
+    "path": "education.debriefPrompts.*.facilitatorRationale",
+    "title": "Facilitator rationale",
+    "type": "string",
+    "required": false,
+    "editor": "textarea"
   },
   {
     "path": "education.assessment",
-    "title": "Assessment & learning materials",
+    "title": "Assessment",
     "type": "array",
     "required": false,
     "editor": "assessment",
@@ -728,7 +1828,7 @@
   },
   {
     "path": "education.assessment.*.objectiveId",
-    "title": "Learning objective",
+    "title": "Group",
     "type": "string",
     "required": false,
     "maxLength": 128
@@ -742,16 +1842,90 @@
   },
   {
     "path": "education.assessment.*.label",
-    "title": "Skill or objective",
+    "title": "Criterion title",
     "type": "string",
     "required": true,
     "maxLength": 1000
   },
   {
+    "path": "education.assessment.*.waivedByResourceIds",
+    "title": "Skip scoring when an alternative is ordered",
+    "type": "array",
+    "required": false,
+    "maxItems": 1000
+  },
+  {
+    "path": "education.assessment.*.waivedByResourceIds.*",
+    "title": "Resource",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "education.assessment.*.applicability",
+    "title": "Score this task",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "education.assessment.*.applicability.anyVisitedStateIds",
+    "title": "Events",
+    "type": "array",
+    "required": true,
+    "maxItems": 1000
+  },
+  {
+    "path": "education.assessment.*.applicability.anyVisitedStateIds.*",
+    "title": "Event",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "education.assessment.*.evidence",
+    "title": "Award credit when",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "education.assessment.*.evidence.kind",
+    "title": "Phase",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "education.assessment.*.evidence.beforeResourceIds",
+    "title": "Before any of these resources",
+    "type": "array",
+    "required": false,
+    "maxItems": 1000
+  },
+  {
+    "path": "education.assessment.*.evidence.beforeResourceIds.*",
+    "title": "Resource",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "education.assessment.*.evidence.resourceIds",
+    "title": "Resources",
+    "type": "array",
+    "required": true,
+    "maxItems": 1000
+  },
+  {
+    "path": "education.assessment.*.evidence.resourceIds.*",
+    "title": "Resource",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
     "path": "education.assessment.*.actionId",
     "title": "Required action",
     "type": "string",
-    "required": true,
+    "required": false,
     "maxLength": 128
   },
   {
@@ -808,10 +1982,1330 @@
     "maxLength": 2000
   },
   {
+    "path": "resources",
+    "title": "Resources",
+    "type": "array",
+    "required": false,
+    "editor": "resources",
+    "maxItems": 2048
+  },
+  {
+    "path": "resources.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.kind",
+    "title": "Resource type",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.name",
+    "title": "Learner title",
+    "type": "string",
+    "required": true,
+    "maxLength": 240
+  },
+  {
+    "path": "resources.*.builderTitle",
+    "title": "Builder title",
+    "type": "string",
+    "required": false,
+    "maxLength": 240
+  },
+  {
+    "path": "resources.*.hideFromMenu",
+    "title": "Hide until requested",
+    "type": "boolean",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic",
+    "title": "Diagnostic",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.category",
+    "title": "Category",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "resources.*.diagnostic.specimen",
+    "title": "Specimen",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.collectionInstructions",
+    "title": "Collection instructions",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.resultIds",
+    "title": "Result ids",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.resultIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.diagnostic.acquisition",
+    "title": "Acquisition",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.acquisition.bodyRegion",
+    "title": "Body region",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.acquisition.view",
+    "title": "View",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.acquisition.technique",
+    "title": "Technique",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.orthostaticResponse",
+    "title": "Orthostatic response",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.orthostaticResponse.patientId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.diagnostic.orthostaticResponse.systolicVariableId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.diagnostic.orthostaticResponse.diastolicVariableId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.diagnostic.orthostaticResponse.systolicDrop",
+    "title": "Systolic drop",
+    "type": "number",
+    "required": true,
+    "minimum": 0,
+    "maximum": 100
+  },
+  {
+    "path": "resources.*.diagnostic.orthostaticResponse.diastolicDrop",
+    "title": "Diastolic drop",
+    "type": "number",
+    "required": true,
+    "minimum": 0,
+    "maximum": 100
+  },
+  {
+    "path": "resources.*.diagnostic.ecg",
+    "title": "Ecg",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.ecg.leadConfiguration",
+    "title": "Lead configuration",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.diagnostic.ecg.paperSpeedMmPerSecond",
+    "title": "Paper speed mm per second",
+    "type": "number",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.ecg.gainMmPerMv",
+    "title": "Gain mm per mv",
+    "type": "number",
+    "required": false
+  },
+  {
+    "path": "resources.*.diagnostic.ecg.rhythmFindingId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.diagnostic.ecg.findingIds",
+    "title": "Finding ids",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.diagnostic.ecg.findingIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.diagnostic.ecg.recordingAssetId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.description",
+    "title": "Description shown to the learner",
+    "type": "string",
+    "required": false,
+    "editor": "textarea",
+    "maxLength": 8000
+  },
+  {
+    "path": "resources.*.equipment",
+    "title": "Equipment",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.type",
+    "title": "Type",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.status",
+    "title": "Status",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.patientId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.equipment.site",
+    "title": "Site",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.size",
+    "title": "Size",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.measurementIds",
+    "title": "Measurement ids",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.measurementIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.equipment.placement",
+    "title": "Placement",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.placement.placedAtSeconds",
+    "title": "Placed at seconds",
+    "type": "number",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.placement.confirmation",
+    "title": "Confirmation",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.placement.note",
+    "title": "Note",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.capabilities",
+    "title": "Capabilities",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.capabilities.*",
+    "title": "*",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.monitorConnection",
+    "title": "Monitor connection",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.monitorConnection.channel",
+    "title": "Channel",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.monitorConnection.connected",
+    "title": "Connected",
+    "type": "boolean",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.ventilation",
+    "title": "Ventilation",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.ventilation.mode",
+    "title": "Mode",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.ventilation.settings",
+    "title": "Settings",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.ventilation.settings.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.ventilation.settings.*.name",
+    "title": "Name",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.ventilation.settings.*.value",
+    "title": "Value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.ventilation.settings.*.unit",
+    "title": "Unit",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.ventilation.measurementIds",
+    "title": "Measurement ids",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.ventilation.measurementIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.equipment.ventilation.alarms",
+    "title": "Alarms",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.ventilation.alarms.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.equipment.ventilation.alarms.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.equipment.ventilation.alarms.*.conditionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.equipment.ventilation.alarms.*.message",
+    "title": "Message",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.equipment.ventilation.alarms.*.severity",
+    "title": "Severity",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate",
+    "title": "Medication administration instructions",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.dose",
+    "title": "Dose",
+    "type": "object",
+    "required": false,
+    "editor": "quantity"
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.dose.value",
+    "title": "Value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.dose.unit",
+    "title": "Unit",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.route",
+    "title": "Route",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.frequency",
+    "title": "Frequency",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.customFrequency",
+    "title": "Custom frequency",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.prn",
+    "title": "As needed (PRN)",
+    "type": "boolean",
+    "required": false
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.prnReason",
+    "title": "PRN reason",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.method",
+    "title": "Method",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.rate",
+    "title": "Rate",
+    "type": "object",
+    "required": false,
+    "editor": "quantity"
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.rate.value",
+    "title": "Value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.rate.unit",
+    "title": "Unit",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.duration",
+    "title": "Infuse over",
+    "type": "object",
+    "required": false,
+    "editor": "quantity"
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.duration.value",
+    "title": "Value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.duration.unit",
+    "title": "Unit",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "resources.*.medicationOrderTemplate.comments",
+    "title": "Comments",
+    "type": "string",
+    "required": false,
+    "editor": "textarea"
+  },
+  {
+    "path": "resources.*.source",
+    "title": "Source / attribution",
+    "type": "string",
+    "required": false,
+    "maxLength": 2000
+  },
+  {
+    "path": "resources.*.response",
+    "title": "Resource response",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.earlyRequest",
+    "title": "Allow early requests",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.earlyRequest.message",
+    "title": "Waiting message",
+    "type": "string",
+    "required": false,
+    "maxLength": 2000
+  },
+  {
+    "path": "resources.*.response.availableAfterResourceResponses",
+    "title": "Available after resource responses",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.availableAfterResourceResponses.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.availableAfterResourceResponses.*.resourceId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.response.availableAfterResourceResponses.*.alternativeResourceIds",
+    "title": "Alternatives",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.availableAfterResourceResponses.*.alternativeResourceIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.response.availableAfterResourceResponses.*.seconds",
+    "title": "Seconds",
+    "type": "number",
+    "required": true,
+    "minimum": 0,
+    "maximum": 86400
+  },
+  {
+    "path": "resources.*.response.availableAfterResourceResponses.*.ifRequested",
+    "title": "Only wait if requested",
+    "type": "boolean",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.unavailableAfterResourceIds",
+    "title": "Unavailable after requesting",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.unavailableAfterResourceIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.response.availableInStateIds",
+    "title": "Available during events",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.availableInStateIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.response.releaseOnStateId",
+    "title": "When learners receive this result",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.response.delaySeconds",
+    "title": "delaySeconds",
+    "type": "number",
+    "required": false,
+    "minimum": 0
+  },
+  {
+    "path": "resources.*.response.gradualVitalResponse",
+    "title": "Gradual vital sign response",
+    "type": "boolean",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.effectIds",
+    "title": "effectIds",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.response.effectIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.response.nextStateId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.sourceIds",
+    "title": "sourceIds",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.sourceIds.*",
+    "title": "Source",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.medication",
+    "title": "medication",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.medication.ingredient",
+    "title": "ingredient",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.medication.formulation",
+    "title": "formulation",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.medication.concentration",
+    "title": "concentration",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.medication.concentration.numerator",
+    "title": "numerator",
+    "type": "object",
+    "required": true
+  },
+  {
+    "path": "resources.*.medication.concentration.numerator.value",
+    "title": "value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "resources.*.medication.concentration.numerator.unit",
+    "title": "unit",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.medication.concentration.denominator",
+    "title": "denominator",
+    "type": "object",
+    "required": true
+  },
+  {
+    "path": "resources.*.medication.concentration.denominator.value",
+    "title": "value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "resources.*.medication.concentration.denominator.unit",
+    "title": "unit",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.medication.allowedRoutes",
+    "title": "allowedRoutes",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.medication.allowedRoutes.*",
+    "title": "*",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.consultation",
+    "title": "consultation",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.consultation.service",
+    "title": "service",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.consultation.actorId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.consultation.requestedInformation",
+    "title": "requestedInformation",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.consultation.requestedInformation.*",
+    "title": "*",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.consultation.responseResultIds",
+    "title": "responseResultIds",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.consultation.responseResultIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.procedure",
+    "title": "procedure",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.procedure.indication",
+    "title": "indication",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.procedure.requiredResourceIds",
+    "title": "requiredResourceIds",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.procedure.requiredResourceIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.procedure.steps",
+    "title": "steps",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.procedure.steps.*",
+    "title": "*",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "resources.*.procedure.steps.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.procedure.steps.*.instruction",
+    "title": "instruction",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.procedure.steps.*.evidence",
+    "title": "evidence",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.procedure.steps.*.critical",
+    "title": "critical",
+    "type": "boolean",
+    "required": true
+  },
+  {
+    "path": "resources.*.procedure.steps.*.actionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.procedure.outcomeActionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.procedure.complications",
+    "title": "complications",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.procedure.complications.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.procedure.complications.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.procedure.complications.*.description",
+    "title": "description",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.procedure.complications.*.conditionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.procedure.complications.*.effectIds",
+    "title": "effectIds",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.procedure.complications.*.effectIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.results",
+    "title": "results",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "resources.*.results.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.results.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.results.*.content",
+    "title": "content",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.results.*.findingIds",
+    "title": "findingIds",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.results.*.findingIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.results.*.assetIds",
+    "title": "assetIds",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.results.*.assetIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.results.*.disclosure",
+    "title": "Disclosure",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "resources.*.results.*.disclosure.audience",
+    "title": "Audience",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "resources.*.results.*.disclosure.audience.*",
+    "title": "Audience",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "resources.*.results.*.disclosure.mode",
+    "title": "Mode",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "resources.*.results.*.disclosure.resourceId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.results.*.disclosure.actionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.results.*.disclosure.conditionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "resources.*.results.*.interpretation",
+    "title": "interpretation",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "resources.*.results.*.interpretation.learner",
+    "title": "learner",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.results.*.interpretation.facilitator",
+    "title": "facilitator",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "resources.*.results.*.panelName",
+    "title": "panelName",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "resources.*.results.*.specimenStatus",
+    "title": "specimenStatus",
+    "type": "union",
+    "required": false
+  },
+  {
     "path": "events",
     "title": "events",
     "type": "object",
     "required": true
+  },
+  {
+    "path": "events.flags",
+    "title": "flags",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "events.flags.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "events.flags.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "events.flags.*.initialValue",
+    "title": "initialValue",
+    "type": "boolean",
+    "required": true
+  },
+  {
+    "path": "events.conditions",
+    "title": "conditions",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "events.conditions.*",
+    "title": "*",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "events.conditions.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "events.conditions.*.all",
+    "title": "all",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "events.conditions.*.all.*",
+    "title": "*",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "events.conditions.*.all.*.targetId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "events.conditions.*.all.*.operator",
+    "title": "operator",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "events.conditions.*.all.*.value",
+    "title": "value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "events.schedules",
+    "title": "Schedules",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "events.schedules.*",
+    "title": "*",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "events.schedules.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "events.schedules.*.label",
+    "title": "Title",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "events.schedules.*.description",
+    "title": "Description",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "events.schedules.*.resourceId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.schedules.*.cancelOnActionIds",
+    "title": "cancelOnActionIds",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "events.schedules.*.cancelOnActionIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.schedules.*.delaySeconds",
+    "title": "delaySeconds",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "events.schedules.*.conditionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.schedules.*.priority",
+    "title": "priority",
+    "type": "integer",
+    "required": true
+  },
+  {
+    "path": "events.schedules.*.effectIds",
+    "title": "effectIds",
+    "type": "array",
+    "required": true
+  },
+  {
+    "path": "events.schedules.*.effectIds.*",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.schedules.*.nextStateId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.schedules.*.repeat",
+    "title": "repeat",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "events.schedules.*.repeat.intervalSeconds",
+    "title": "intervalSeconds",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "events.schedules.*.repeat.count",
+    "title": "count",
+    "type": "integer",
+    "required": true,
+    "minimum": 1
+  },
+  {
+    "path": "events.schedules.*.anchor",
+    "title": "anchor",
+    "type": "object",
+    "required": true
+  },
+  {
+    "path": "events.schedules.*.anchor.kind",
+    "title": "kind",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "events.schedules.*.onAnchorStateExit",
+    "title": "onAnchorStateExit",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "events.effects",
+    "title": "Effects",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "events.effects.*",
+    "title": "*",
+    "type": "union",
+    "required": false
+  },
+  {
+    "path": "events.effects.*.id",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "events.effects.*.kind",
+    "title": "kind",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "events.effects.*.targetId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.effects.*.value",
+    "title": "value",
+    "type": "number",
+    "required": false
+  },
+  {
+    "path": "events.effects.*.unit",
+    "title": "unit",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "events.effects.*.durationSeconds",
+    "title": "durationSeconds",
+    "type": "number",
+    "required": false
+  },
+  {
+    "path": "events.effects.*.interpolation",
+    "title": "interpolation",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "events.effects.*.percent",
+    "title": "percent",
+    "type": "number",
+    "required": false,
+    "minimum": -100,
+    "maximum": 1000
+  },
+  {
+    "path": "events.effects.*.delta",
+    "title": "delta",
+    "type": "number",
+    "required": false,
+    "minimum": -1000,
+    "maximum": 1000
+  },
+  {
+    "path": "events.effects.*.patientId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.effects.*.modelId",
+    "title": "modelId",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "events.effects.*.channel",
+    "title": "channel",
+    "type": "union",
+    "required": false
   },
   {
     "path": "events.states",
@@ -836,19 +3330,53 @@
   },
   {
     "path": "events.states.*.title",
-    "title": "State title",
+    "title": "Title",
     "type": "string",
     "required": true,
     "maxLength": 240
   },
   {
-    "path": "events.states.*.kind",
-    "title": "State kind",
+    "path": "events.states.*.entryConditionId",
+    "title": "Identifier",
     "type": "string",
-    "required": true
+    "required": false,
+    "maxLength": 128
   },
   {
-    "path": "events.states.*.learnerNote",
+    "path": "events.states.*.exitConditionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.states.*.onEnterEffectIds",
+    "title": "Effects on entry",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "events.states.*.onEnterEffectIds.*",
+    "title": "Entry effect",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.states.*.onExitEffectIds",
+    "title": "Effects on exit",
+    "type": "array",
+    "required": false
+  },
+  {
+    "path": "events.states.*.onExitEffectIds.*",
+    "title": "Exit effect",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.states.*.learnerBrief",
     "title": "Learner prompt",
     "type": "string",
     "required": true,
@@ -856,7 +3384,7 @@
     "maxLength": 8000
   },
   {
-    "path": "events.states.*.tutorNote",
+    "path": "events.states.*.facilitatorBrief",
     "title": "Tutor prompt",
     "type": "string",
     "required": true,
@@ -864,100 +3392,23 @@
     "maxLength": 8000
   },
   {
-    "path": "events.states.*.vitals",
-    "title": "Vital signs",
-    "type": "object",
+    "path": "events.states.*.objectiveIds",
+    "title": "objectiveIds",
+    "type": "array",
     "required": false
   },
   {
-    "path": "events.states.*.vitals.hr",
-    "title": "Heart rate · bpm",
-    "type": "number",
+    "path": "events.states.*.objectiveIds.*",
+    "title": "Identifier",
+    "type": "string",
     "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "beats/min"
+    "maxLength": 128
   },
   {
-    "path": "events.states.*.vitals.sbp",
-    "title": "Systolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.states.*.vitals.dbp",
-    "title": "Diastolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.states.*.vitals.rr",
-    "title": "Respiratory rate · /min",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "breaths/min"
-  },
-  {
-    "path": "events.states.*.vitals.spo2",
-    "title": "Oxygen saturation · %",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 100,
-    "unit": "%"
-  },
-  {
-    "path": "events.states.*.vitals.temperature",
-    "title": "Temperature · °C",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "Cel"
-  },
-  {
-    "path": "events.states.*.vitals.etco2",
-    "title": "End-tidal CO₂ · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.states.*.vitals.artSbp",
-    "title": "Arterial systolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.states.*.vitals.artDbp",
-    "title": "Arterial diastolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.states.*.vitalTrendSeconds",
-    "title": "Vital trend · seconds",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 86400,
-    "unit": "s"
+    "path": "events.states.*.kind",
+    "title": "Kind",
+    "type": "string",
+    "required": true
   },
   {
     "path": "events.states.*.monitor",
@@ -1080,7 +3531,7 @@
   },
   {
     "path": "events.actions.*.label",
-    "title": "Interaction",
+    "title": "Title",
     "type": "string",
     "required": true,
     "maxLength": 1000
@@ -1091,56 +3542,32 @@
     "type": "string",
     "required": false,
     "editor": "textarea",
-    "maxLength": 6000
+    "maxLength": 12002
   },
   {
-    "path": "events.actions.*.from",
-    "title": "From state",
+    "path": "events.actions.*.patientId",
+    "title": "Identifier",
     "type": "string",
-    "required": true,
-    "maxLength": 128
-  },
-  {
-    "path": "events.actions.*.to",
-    "title": "Leads to",
-    "type": "string",
-    "required": true,
-    "maxLength": 128
-  },
-  {
-    "path": "events.actions.*.trigger",
-    "title": "Trigger",
-    "type": "string",
-    "required": false
-  },
-  {
-    "path": "events.actions.*.delaySeconds",
-    "title": "Delay · seconds",
-    "type": "number",
     "required": false,
-    "minimum": 0,
-    "maximum": 86400,
-    "unit": "s"
+    "maxLength": 128
   },
   {
-    "path": "events.actions.*.objectId",
+    "path": "events.actions.*.resourceId",
     "title": "Linked resource",
     "type": "string",
     "required": false,
     "maxLength": 128
   },
   {
-    "path": "events.actions.*.completionCriteria",
-    "title": "When this action is complete",
-    "type": "string",
-    "required": false,
-    "editor": "textarea",
-    "maxLength": 6000
-  },
-  {
     "path": "events.actions.*.completion",
     "title": "Action recognition",
     "type": "object",
+    "required": false
+  },
+  {
+    "path": "events.actions.*.completion.on",
+    "title": "Complete when",
+    "type": "string",
     "required": false
   },
   {
@@ -1150,471 +3577,275 @@
     "required": true
   },
   {
-    "path": "events.actions.*.completion.objectIds",
+    "path": "events.actions.*.completion.resourceIds",
     "title": "Recognize resource interactions",
     "type": "array",
     "required": true,
     "maxItems": 1000
   },
   {
-    "path": "events.actions.*.completion.objectIds.*",
+    "path": "events.actions.*.completion.resourceIds.*",
     "title": "Resource",
     "type": "string",
     "required": false,
     "maxLength": 128
   },
   {
-    "path": "events.actions.*.cancelOnActionIds",
-    "title": "Cancel when action completes",
+    "path": "events.actions.*.availableInStateIds",
+    "title": "Available in states",
     "type": "array",
-    "required": false,
-    "maxItems": 1000
+    "required": true
   },
   {
-    "path": "events.actions.*.cancelOnActionIds.*",
-    "title": "Completed action",
+    "path": "events.actions.*.availableInStateIds.*",
+    "title": "From state",
     "type": "string",
     "required": false,
     "maxLength": 128
   },
   {
-    "path": "events.actions.*.effects",
-    "title": "Vital signs",
+    "path": "events.actions.*.conditionId",
+    "title": "Identifier",
+    "type": "string",
+    "required": false,
+    "maxLength": 128
+  },
+  {
+    "path": "events.actions.*.durationSeconds",
+    "title": "durationSeconds",
+    "type": "number",
+    "required": false,
+    "minimum": 0
+  },
+  {
+    "path": "events.actions.*.repeat",
+    "title": "repeat",
     "type": "object",
     "required": false
   },
   {
-    "path": "events.actions.*.effects.hr",
-    "title": "Heart rate · bpm",
-    "type": "number",
+    "path": "events.actions.*.repeat.maxUses",
+    "title": "maxUses",
+    "type": "integer",
     "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "beats/min"
+    "minimum": 1
   },
   {
-    "path": "events.actions.*.effects.sbp",
-    "title": "Systolic BP · mmHg",
+    "path": "events.actions.*.repeat.cooldownSeconds",
+    "title": "cooldownSeconds",
     "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
+    "required": true,
+    "minimum": 0
   },
   {
-    "path": "events.actions.*.effects.dbp",
-    "title": "Diastolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
+    "path": "events.actions.*.cancellable",
+    "title": "cancellable",
+    "type": "boolean",
+    "required": false
   },
   {
-    "path": "events.actions.*.effects.rr",
-    "title": "Respiratory rate · /min",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "breaths/min"
+    "path": "events.actions.*.onPhaseExit",
+    "title": "onPhaseExit",
+    "type": "union",
+    "required": false
   },
   {
-    "path": "events.actions.*.effects.spo2",
-    "title": "Oxygen saturation · %",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 100,
-    "unit": "%"
-  },
-  {
-    "path": "events.actions.*.effects.temperature",
-    "title": "Temperature · °C",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "Cel"
-  },
-  {
-    "path": "events.actions.*.effects.etco2",
-    "title": "End-tidal CO₂ · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.actions.*.effects.artSbp",
-    "title": "Arterial systolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.actions.*.effects.artDbp",
-    "title": "Arterial diastolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.objects",
-    "title": "Resources",
+    "path": "events.actions.*.outcomes",
+    "title": "Ordered outcomes",
     "type": "array",
-    "required": false,
-    "editor": "resources",
-    "maxItems": 2048
+    "required": true
   },
   {
-    "path": "events.objects.*",
-    "title": "*",
+    "path": "events.actions.*.outcomes.*",
+    "title": "Outcome",
     "type": "object",
     "required": false
   },
   {
-    "path": "events.objects.*.id",
+    "path": "events.actions.*.outcomes.*.id",
     "title": "Identifier",
     "type": "string",
     "required": true,
     "maxLength": 128
   },
   {
-    "path": "events.objects.*.type",
-    "title": "Resource type",
-    "type": "string",
-    "required": true
-  },
-  {
-    "path": "events.objects.*.name",
-    "title": "Resource name",
-    "type": "string",
-    "required": true,
-    "maxLength": 240
-  },
-  {
-    "path": "events.objects.*.diagnosticCategory",
-    "title": "Diagnostic category",
-    "type": "string",
-    "required": false
-  },
-  {
-    "path": "events.objects.*.description",
-    "title": "Description shown to the learner",
+    "path": "events.actions.*.outcomes.*.whenConditionId",
+    "title": "Identifier",
     "type": "string",
     "required": false,
-    "editor": "textarea",
-    "maxLength": 8000
+    "maxLength": 128
   },
   {
-    "path": "events.objects.*.result",
-    "title": "Learner result",
-    "type": "string",
-    "required": false,
-    "editor": "textarea",
-    "maxLength": 12000
-  },
-  {
-    "path": "events.objects.*.labResults",
-    "title": "Lab results",
+    "path": "events.actions.*.outcomes.*.effectIds",
+    "title": "effectIds",
     "type": "array",
-    "required": false,
-    "maxItems": 64
+    "required": true
   },
   {
-    "path": "events.objects.*.labResults.*",
-    "title": "*",
-    "type": "object",
-    "required": false
-  },
-  {
-    "path": "events.objects.*.labResults.*.name",
-    "title": "Test",
-    "type": "string",
-    "required": true,
-    "maxLength": 120
-  },
-  {
-    "path": "events.objects.*.labResults.*.value",
-    "title": "Value",
-    "type": "string",
-    "required": true,
-    "maxLength": 80
-  },
-  {
-    "path": "events.objects.*.labResults.*.unit",
-    "title": "Unit",
-    "type": "string",
-    "required": true,
-    "maxLength": 80
-  },
-  {
-    "path": "events.objects.*.image",
-    "title": "Image",
-    "type": "object",
-    "required": false
-  },
-  {
-    "path": "events.objects.*.image.dataUrl",
-    "title": "Image",
-    "type": "string",
-    "required": true,
-    "maxLength": 12582912
-  },
-  {
-    "path": "events.objects.*.image.description",
-    "title": "Image description",
-    "type": "string",
-    "required": true,
-    "maxLength": 1000
-  },
-  {
-    "path": "events.objects.*.releaseOnStateId",
-    "title": "Release result",
+    "path": "events.actions.*.outcomes.*.effectIds.*",
+    "title": "Identifier",
     "type": "string",
     "required": false,
     "maxLength": 128
   },
   {
-    "path": "events.objects.*.delaySeconds",
-    "title": "Response delay · seconds",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 86400,
-    "unit": "s"
-  },
-  {
-    "path": "events.objects.*.effects",
-    "title": "Vital signs",
-    "type": "object",
-    "required": false
-  },
-  {
-    "path": "events.objects.*.effects.hr",
-    "title": "Heart rate · bpm",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "beats/min"
-  },
-  {
-    "path": "events.objects.*.effects.sbp",
-    "title": "Systolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.objects.*.effects.dbp",
-    "title": "Diastolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.objects.*.effects.rr",
-    "title": "Respiratory rate · /min",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "breaths/min"
-  },
-  {
-    "path": "events.objects.*.effects.spo2",
-    "title": "Oxygen saturation · %",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 100,
-    "unit": "%"
-  },
-  {
-    "path": "events.objects.*.effects.temperature",
-    "title": "Temperature · °C",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "Cel"
-  },
-  {
-    "path": "events.objects.*.effects.etco2",
-    "title": "End-tidal CO₂ · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.objects.*.effects.artSbp",
-    "title": "Arterial systolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.objects.*.effects.artDbp",
-    "title": "Arterial diastolic BP · mmHg",
-    "type": "number",
-    "required": false,
-    "minimum": 0,
-    "maximum": 1000,
-    "unit": "mmHg"
-  },
-  {
-    "path": "events.objects.*.advanceToStateId",
-    "title": "Destination event",
+    "path": "events.actions.*.outcomes.*.nextStateId",
+    "title": "To state",
     "type": "string",
     "required": false,
     "maxLength": 128
   },
   {
-    "path": "events.objects.*.effectPercent",
-    "title": "effectPercent",
+    "path": "events.actions.*.kind",
+    "title": "Action kind",
+    "type": "string",
+    "required": false
+  },
+  {
+    "path": "events.actions.*.medicationOrder",
+    "title": "medicationOrder",
     "type": "object",
     "required": false
   },
   {
-    "path": "events.objects.*.effectPercent.hr",
-    "title": "hr",
-    "type": "number",
-    "required": false,
-    "minimum": -100,
-    "maximum": 1000
+    "path": "events.actions.*.medicationOrder.resourceId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
   },
   {
-    "path": "events.objects.*.effectPercent.sbp",
-    "title": "sbp",
-    "type": "number",
-    "required": false,
-    "minimum": -100,
-    "maximum": 1000
+    "path": "events.actions.*.medicationOrder.patientId",
+    "title": "Identifier",
+    "type": "string",
+    "required": true,
+    "maxLength": 128
   },
   {
-    "path": "events.objects.*.effectPercent.dbp",
-    "title": "dbp",
-    "type": "number",
-    "required": false,
-    "minimum": -100,
-    "maximum": 1000
-  },
-  {
-    "path": "events.objects.*.effectPercent.rr",
-    "title": "rr",
-    "type": "number",
-    "required": false,
-    "minimum": -100,
-    "maximum": 1000
-  },
-  {
-    "path": "events.objects.*.effectPercent.spo2",
-    "title": "spo2",
-    "type": "number",
-    "required": false,
-    "minimum": -100,
-    "maximum": 1000
-  },
-  {
-    "path": "events.objects.*.effectPercent.temperature",
-    "title": "temperature",
-    "type": "number",
-    "required": false,
-    "minimum": -100,
-    "maximum": 1000
-  },
-  {
-    "path": "events.objects.*.effectPercent.etco2",
-    "title": "etco2",
-    "type": "number",
-    "required": false,
-    "minimum": -100,
-    "maximum": 1000
-  },
-  {
-    "path": "events.objects.*.effectPercent.artSbp",
-    "title": "artSbp",
-    "type": "number",
-    "required": false,
-    "minimum": -100,
-    "maximum": 1000
-  },
-  {
-    "path": "events.objects.*.effectPercent.artDbp",
-    "title": "artDbp",
-    "type": "number",
-    "required": false,
-    "minimum": -100,
-    "maximum": 1000
-  },
-  {
-    "path": "events.objects.*.monitorConnection",
-    "title": "Monitor connection",
+    "path": "events.actions.*.medicationOrder.dose",
+    "title": "dose",
     "type": "object",
-    "required": false
+    "required": true
   },
   {
-    "path": "events.objects.*.monitorConnection.channel",
-    "title": "Monitor channel",
+    "path": "events.actions.*.medicationOrder.dose.value",
+    "title": "value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.medicationOrder.dose.unit",
+    "title": "unit",
     "type": "string",
     "required": true
   },
   {
-    "path": "events.objects.*.monitorConnection.connected",
-    "title": "Connected",
-    "type": "boolean",
+    "path": "events.actions.*.medicationOrder.route",
+    "title": "route",
+    "type": "string",
     "required": true
   },
   {
-    "path": "events.objects.*.orthostaticResponse",
-    "title": "Orthostatic BP response",
+    "path": "events.actions.*.medicationOrder.rate",
+    "title": "rate",
     "type": "object",
     "required": false
   },
   {
-    "path": "events.objects.*.orthostaticResponse.systolicDrop",
-    "title": "Systolic drop · mmHg",
-    "type": "number",
-    "required": true,
-    "minimum": 0,
-    "maximum": 100,
-    "unit": "mmHg"
+    "path": "events.actions.*.medicationOrder.rate.numerator",
+    "title": "numerator",
+    "type": "object",
+    "required": true
   },
   {
-    "path": "events.objects.*.orthostaticResponse.diastolicDrop",
-    "title": "Diastolic drop · mmHg",
+    "path": "events.actions.*.medicationOrder.rate.numerator.value",
+    "title": "value",
     "type": "number",
-    "required": true,
-    "minimum": 0,
-    "maximum": 100,
-    "unit": "mmHg"
+    "required": true
   },
   {
-    "path": "events.objects.*.medicationResponse",
-    "title": "Medication response preset",
+    "path": "events.actions.*.medicationOrder.rate.numerator.unit",
+    "title": "unit",
     "type": "string",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.medicationOrder.rate.denominator",
+    "title": "denominator",
+    "type": "object",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.medicationOrder.rate.denominator.value",
+    "title": "value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.medicationOrder.rate.denominator.unit",
+    "title": "unit",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.administration",
+    "title": "administration",
+    "type": "union",
     "required": false
   },
   {
-    "path": "events.objects.*.source",
-    "title": "Source / attribution",
+    "path": "events.actions.*.administration.orderActionId",
+    "title": "Identifier",
     "type": "string",
-    "required": false,
-    "maxLength": 2000
+    "required": true,
+    "maxLength": 128
+  },
+  {
+    "path": "events.actions.*.administration.mode",
+    "title": "mode",
+    "type": "union",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.administration.rate",
+    "title": "rate",
+    "type": "object",
+    "required": false
+  },
+  {
+    "path": "events.actions.*.administration.rate.numerator",
+    "title": "numerator",
+    "type": "object",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.administration.rate.numerator.value",
+    "title": "value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.administration.rate.numerator.unit",
+    "title": "unit",
+    "type": "string",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.administration.rate.denominator",
+    "title": "denominator",
+    "type": "object",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.administration.rate.denominator.value",
+    "title": "value",
+    "type": "number",
+    "required": true
+  },
+  {
+    "path": "events.actions.*.administration.rate.denominator.unit",
+    "title": "unit",
+    "type": "string",
+    "required": true
   }
 ]
